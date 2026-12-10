@@ -1,6 +1,6 @@
 /************************************************************************
  * @description Library that you can use to create a colored border and have it blink
- * @author 
+ * @author
  * @date 2026/05/10
  * @version 0.0.0
  ***********************************************************************/
@@ -112,12 +112,12 @@ GeneralBorder_Constructor(width, height, thickness, color) {
 }
 
 /**
- * This will block the UI for n * 1 second, use SetTimer to avoid.
+ * This will block the UI for n * 1 second. Use with SetTimer (as in SetTimer (borderblinkAlert, -delay)) to avoid blocking the UI..
  * @param {Integer} n Blink the border N times
  * @param {Color} alertColor The color used to blink. It will toggle between its current color and the alertcolor
  */
 borderBlinkAlert(borderObject, n := 3, alertColor := "ff0000") {
-    
+
     currentColor := borderObject.BackColor
     loop n {
         borderObject.BackColor := alertColor
