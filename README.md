@@ -2,7 +2,7 @@
 
 Simple library using UIA controls to do some controls on youtube from anywhere. Play/Pause, Fwd/Bck, Volume control. Does not provide automatic return of focus to previous active window - if you want that a wrapper function would be needed
 
-*convertes.ahk*
+*converters.ahk*
 
 A collection of some conversion I often use, mostly between different formats of time (HH:MM:SS, x minutes, y hours, z seconds of a hours, b minutes and c seconds, and such things, also some array convenience functions)
 
