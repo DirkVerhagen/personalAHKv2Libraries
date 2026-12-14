@@ -194,7 +194,7 @@ arrayIndexToMultiSelectString(index, items, cycling := false) {
  * @param items An array of items to show
  * @returns {String} The formatted string to show
  */
-arrayIndexToCarousselString(index, items) {
+arrayIndexToCarousselString(index, items, layout := "horizontal") {
 
     mainItem := items[index]
 
@@ -202,8 +202,14 @@ arrayIndexToCarousselString(index, items) {
     rightItemIndex := Mod(Index, items.Length) + 1
     leftItem := items[leftItemIndex]
     rightItem := items[rightItemIndex]
+    carousselString := ""
+    switch layout {
+        case "horizontal":
+            carousselString := SubStr(leftItem, 1, 5) . "< [" . StrUpper(mainItem) . "] >" . SubStr(rightItem, 1, 5)
+        case "vertical":
+            carousselString := leftItem . "`n[" . StrUpper(mainItem) . "]`n" . rightItem
+    }
 
-    carousselString := SubStr(leftItem, 1, 5) . "< [" . StrUpper(mainItem) . "] >" . SubStr(rightItem, 1, 5)
     return carousselString
 }
 
