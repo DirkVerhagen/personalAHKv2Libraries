@@ -1,6 +1,6 @@
 /************************************************************************
- * @description 
- * @author 
+ * @description
+ * @author
  * @date 2026/05/19
  * @version 0.0.0
  ***********************************************************************/
@@ -155,7 +155,7 @@ BoolToRunSuspendStr(val) => val ? "Running" : "Suspended"
  * Cycles over an array by a defined increment so you dont have to think about doing modulo math on a 1 indexed array
  * @param collection The array to cycle over
  * @param index The current index
- * @param {Integer} increment The amount to shift in the array
+ * @param {Integer} increment The amount to shift in the array, default is one
  * @returns {Number} The new index
  */
 cycleArrayIndex(collection, index, increment := 1) {
@@ -188,6 +188,12 @@ arrayIndexToMultiSelectString(index, items, cycling := false) {
         output .= " >"
     return output
 }
+/**
+ * Given an array of options and an index returns a string formatted as Previous Item (first 5 chars) < [ CURRENT ITEM (caps) ] > Next item (first 5 chars)
+ * @param index Currently selected index of array
+ * @param items An array of items to show
+ * @returns {String} The formatted string to show
+ */
 arrayIndexToCarousselString(index, items) {
 
     mainItem := items[index]
@@ -197,7 +203,7 @@ arrayIndexToCarousselString(index, items) {
     leftItem := items[leftItemIndex]
     rightItem := items[rightItemIndex]
 
-    carousselString := SubStr(leftItem, 1, 3) . "< [" . StrUpper(mainItem) . "] >" . SubStr(rightItem, 1, 3)
+    carousselString := SubStr(leftItem, 1, 5) . "< [" . StrUpper(mainItem) . "] >" . SubStr(rightItem, 1, 5)
     return carousselString
 }
 
