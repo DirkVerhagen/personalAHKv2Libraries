@@ -11,15 +11,16 @@ global flyOutDuration_Informational := 3000
 global volumeFlyOutCcolor := "00AA00"
 loop MonitorGetCount() {
     MonitorGet(A_Index, &Left, &Top, &Right, &Bottom)
-    if (A_Index == 2) { ; What we refer to as mon 1 is actually monitor 2 in AHK (and windows)
+    if (A_Index == 1) { ; If monitors are left to right (1 = left, 2 = right) this is correct. Otherwise reverse the indexes
         MonitorOneLTRBCoords := [Left, Top, Right, Bottom]
         MonitorOneLengthHeight := [(Right - Left), (Bottom - Top)]
     }
-    else if (A_Index == 1) {
+    else if (A_Index == 2) {
         MonitorTwoLTRBCoords := [Left, Top, Right, Bottom]
-        MonitorTwoLengthHeight[1] := (Right - Left)
-        MonitorTwoLengthHeight[2] := (Bottom - Top)
-        coordstring := MonitorTwoLTRBCoords[1] . "," . MonitorTwoLTRBCoords[2] . "," . MonitorTwoLTRBCoords[3] . "," . MonitorTwoLTRBCoords[4] . " - " . MonitorTwoLengthHeight[1] . "," . MonitorTwoLengthHeight[2]
+        MonitorTwoLengthHeight := [(Right - Left), (Bottom - Top)]
+        ;MonitorTwoLengthHeight[1] := (Right - Left)
+        ;MonitorTwoLengthHeight[2] := (Bottom - Top)
+        ;coordstring := MonitorTwoLTRBCoords[1] . "," . MonitorTwoLTRBCoords[2] . "," . MonitorTwoLTRBCoords[3] . "," . MonitorTwoLTRBCoords[4] . " - " . MonitorTwoLengthHeight[1] . "," . MonitorTwoLengthHeight[2]
         ;MsgBox(coordstring)
     }
 
