@@ -67,7 +67,7 @@ functionTestWindow(funObj) {
 
     ; --- Functions ---
 
-    ; This function hamotiondles the button click event
+    ; This function handles the button click event
     ProcessInput(guiCtrlObj, info) {
 
         ; Retrieve the text from the edit control

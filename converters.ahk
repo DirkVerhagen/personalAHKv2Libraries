@@ -233,9 +233,34 @@ TimeToSecs(timeString) { ; MIGHT BE DUPLICATE OF CONVERTSHORT....
 
     return seconds
 }
+/**
+ * Returns the index n of an array for the n-th entry matching the value specified
+ * @param Arr Array in which the value will be searched
+ * @param Value 
+ * @returns {Any} Index of the value
+ */
 IndexOf(Arr, Value) {
     for i, v in Arr
         if (v = Value)
             return i
     return 0 ; Returns 0 if not found
+}
+
+/**
+ * Returns an array containing the keys or values of a map object. The indices will be in alphanumeric order of the keys
+ * @param m Map object to be converted
+ * @param {String} mode Use "keys" to return an array of the keys, and "values" to return an array of the values
+ * @returns {Array} Array object containing the specified keys or values
+ */
+MapToArray(m, mode := "keys") {
+    arr := []
+    for k, v in m {
+        if (mode = "keys")
+            arr.Push(k)
+        else if (mode = "values")
+            arr.Push(v)
+        else
+            arr.Push([k, v])
+    }
+    return arr
 }
